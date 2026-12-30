@@ -1,1 +1,22 @@
-<p>birthday-home works!</p>
+<div class="wrap">
+  <h1>🎂 Happy Birthday, {{ herName }}!</h1>
+  <p>I made a little video for you, the story behind your gift.</p>
+
+  <div class="note">
+    <p><strong>Before you watch:</strong> I’d love to see your reaction. Your front camera
+    and microphone will record while the video plays, and the recording will be sent to me ❤️</p>
+    <p class="small">Tips: keep your phone upright, face a light, and don’t close this page or lock
+    the screen until the video and the upload finish.</p>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" [checked]="agreed()" (change)="agreed.set($any($event.target).checked)" />
+    <span>I understand my reaction will be recorded and sent to you</span>
+  </label>
+
+  <button (click)="start()" [disabled]="!agreed() || busy()">
+    {{ busy() ? 'Starting camera…' : 'Allow camera & continue' }}
+  </button>
+
+  @if (error()) { <p class="err">{{ error() }}</p> }
+</div>

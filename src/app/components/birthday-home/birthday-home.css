@@ -1,0 +1,10 @@
+.wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 16px; padding: 24px; text-align: center;
+  background: linear-gradient(160deg, #fff1d6, #ffd9e6); font-family: system-ui, sans-serif; }
+.note { background: #ffffffaa; border-radius: 16px; padding: 16px; max-width: 420px; }
+.small { font-size: 14px; color: #555; }
+.check { display: flex; gap: 10px; align-items: flex-start; max-width: 420px; text-align: left; }
+.check input { width: 22px; height: 22px; margin-top: 2px; }
+button { padding: 14px 32px; font-size: 18px; border: 0; border-radius: 12px; background: #e0446e; color: #fff; }
+button:disabled { opacity: .5; }
+.err { color: #b00020; max-width: 420px; }

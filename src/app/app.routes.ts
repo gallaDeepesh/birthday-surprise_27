@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { AuthService } from './services/auth.service';
 import { Password } from './components/password/password';
 import { BirthdayHome } from './components/birthday-home/birthday-home';
+import { VideoPlayer } from './components/video-player/video-player';
 
 const unlockedGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
@@ -12,5 +13,6 @@ const unlockedGuard: CanActivateFn = () => {
 export const routes: Routes = [
   { path: '', component: Password },
   { path: 'home', component: BirthdayHome, canActivate: [unlockedGuard] },
+  { path: 'watch', component: VideoPlayer, canActivate: [unlockedGuard] },
   { path: '**', redirectTo: '' },
 ];
