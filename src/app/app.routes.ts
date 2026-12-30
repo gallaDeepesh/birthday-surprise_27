@@ -1,3 +1,16 @@
-import { Routes } from '@angular/router';
+import { Routes, Router, CanActivateFn } from '@angular/router';
+import { inject } from '@angular/core';
+import { AuthService } from './services/auth.service';
+import { Password } from './components/password/password';
+import { BirthdayHome } from './components/birthday-home/birthday-home';
 
-export const routes: Routes = [];
+const unlockedGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  return auth.unlocked ? true : inject(Router).createUrlTree(['/']);
+};
+
+export const routes: Routes = [
+  { path: '', component: Password },
+  { path: 'home', component: BirthdayHome, canActivate: [unlockedGuard] },
+  { path: '**', redirectTo: '' },
+];
