@@ -1,1 +1,15 @@
-<p>video-player works!</p>
+<div class="stage">
+  <video #vid playsinline preload="auto" (ended)="onEnded()"></video>
+
+  @if (state() === 'ready') {
+    <div class="overlay">
+      <button (click)="play()">▶ Play my gift video</button>
+      @if (error()) { <p class="err">{{ error() }}</p> }
+    </div>
+  }
+  @if (state() === 'finishing') {
+    <div class="overlay"><p>Saving your reaction… please wait 💝</p></div>
+  }
+
+  <app-camera-recorder />
+</div>

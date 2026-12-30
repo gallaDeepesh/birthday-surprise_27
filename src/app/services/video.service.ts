@@ -56,7 +56,39 @@ export class VideoService {
     this.wakeLock?.release().catch(() => {});
     this.wakeLock = null;
   }
+  private recorder: MediaRecorder | null = null;
+  private chunks: Blob[] = [];
+  recordedBlob: Blob | null = null;
+  recordedMime = '';
 
+  startRecording() {
+    if (!this.stream) throw new Error('No camera stream');
+    this.chunks = [];
+    this.recordedBlob = null;
+    const mime = this.pickMimeType();
+    this.recorder = new MediaRecorder(this.stream, {
+      ...(mime ? { mimeType: mime } : {}),
+      videoBitsPerSecond: 3_000_000,   // keeps file size safe on phones
+      audioBitsPerSecond: 128_000,
+    });
+    this.recordedMime = this.recorder.mimeType || mime;
+    this.recorder.ondataavailable = e => { if (e.data.size) this.chunks.push(e.data); };
+    this.recorder.start(1000);
+  }
+
+  stopRecording(): Promise<Blob | null> {
+    return new Promise(resolve => {
+      const r = this.recorder;
+      if (!r || r.state === 'inactive') { resolve(this.recordedBlob); return; }
+      r.onstop = () => {
+        this.recordedBlob = new Blob(this.chunks, { type: this.recordedMime });
+        this.chunks = [];
+        this.stopCamera();
+        resolve(this.recordedBlob);
+      };
+      r.stop();
+    });
+  }
   stopCamera() {
     this.stream?.getTracks().forEach(t => t.stop());
     this.stream = null;

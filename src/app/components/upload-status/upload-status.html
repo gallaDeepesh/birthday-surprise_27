@@ -1,1 +1,5 @@
-<p>upload-status works!</p>
+<div style="padding:24px;font-family:system-ui;text-align:center">
+  <h2>Test: recording finished ({{ sizeMb }} MB)</h2>
+  <video [src]="url" controls playsinline style="max-width:100%;max-height:60vh"></video>
+  <p><button (click)="download()">Download recording</button></p>
+</div>

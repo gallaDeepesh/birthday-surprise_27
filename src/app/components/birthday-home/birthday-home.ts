@@ -11,7 +11,7 @@ export class BirthdayHome {
   private videoSvc = inject(VideoService);
   private router = inject(Router);
 
-  herName = 'Her Name';          // <- change this
+  herName = 'Chinni';          // <- change this
   agreed = signal(false);
   busy = signal(false);
   error = signal('');
